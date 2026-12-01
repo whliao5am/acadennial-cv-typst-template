@@ -66,7 +66,7 @@ The typical workflow for creating your CV:
 ### Basic Structure
 
 ```typst
-#import "@preview/acadennial-cv:0.1.0": *
+#import "@preview/acadennial-cv:0.1.1": *
 
 // 1. Default function configurations
 #let col-cfg = (
@@ -406,7 +406,7 @@ Icons are pre-configured in `lib.typ` with these default settings:
 To customize icon appearance globally, reconfigure the icon registry at the top of your CV:
 
 ```typst
-#import "@preview/acadennial-cv:0.1.0": *
+#import "@preview/acadennial-cv:0.1.1": *
 
 // Custom icon configuration
 #let custom-icons = configure-icon-registry(

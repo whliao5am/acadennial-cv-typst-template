@@ -1,6 +1,6 @@
 [package]
 name = "acadennial-cv"
-version = "0.1.0"
+version = "0.1.1"
 entrypoint = "src/lib.typ"
 authors = ["Wenhao Liao <https://whliao.me>"]
 license = "MIT"
@@ -8,7 +8,7 @@ description = "A professional, lifelong (perennial) academic CV template"
 repository = "https://github.com/whliao5am/acadennial-cv-typst-template"
 keywords = ["cv", "academic", "resume"]
 categories = ["cv"]
-exclude = ["template/cv.pdf", "examples/", "CLAUDE.md", "AGENTS.md"]
+exclude = ["template/cv.pdf", "examples/", "CLAUDE.md", "AGENTS.md", "tests/"]
 
 [template]
 path = "template"
