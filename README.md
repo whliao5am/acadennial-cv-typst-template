@@ -66,7 +66,7 @@ The typical workflow for creating your CV:
 ### Basic Structure
 
 ```typst
-#import "@preview/acadennial-cv:0.1.0": *
+#import "@preview/acadennial-cv:0.1.1": *
 
 // 1. Default function configurations
 #let col-cfg = (
@@ -406,7 +406,7 @@ Icons are pre-configured in `lib.typ` with these default settings:
 To customize icon appearance globally, reconfigure the icon registry at the top of your CV:
 
 ```typst
-#import "@preview/acadennial-cv:0.1.0": *
+#import "@preview/acadennial-cv:0.1.1": *
 
 // Custom icon configuration
 #let custom-icons = configure-icon-registry(
@@ -488,5 +488,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 - The layout and tone are inspired by [Shinan Liu – A Researcher in Networking, Security, and ML Systems](https://www.shinan.info/)
 
-- This template depends on the following Typst packages:
-  - [scienceicons](https://github.com/continuous-foundation/scienceicons) (MIT License)
+- This template includes code from the following project:
+  - [scienceicons](https://github.com/continuous-foundation/scienceicons) (MIT License; [local compatibility copy](src/vendor/scienceicons/README.md))
