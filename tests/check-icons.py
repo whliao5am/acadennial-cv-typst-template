@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
@@ -18,9 +17,9 @@ args = parser.parse_args()
 repo = Path(__file__).resolve().parents[1]
 out = args.output or Path(tempfile.mkdtemp(prefix="acadennial-icons-"))
 out.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(repo / "src/icons.typ", out / "icons.typ")
+shutil.copytree(repo / "src", out / "src", dirs_exist_ok=True)
 shutil.copyfile(repo / "tests/google-scholar.svg", out / "google-scholar.svg")
-source = (repo / "tests/icons.typ").read_text().replace('"../src/icons.typ"', '"icons.typ"')
+source = (repo / "tests/icons.typ").read_text().replace('"../src/icons.typ"', '"src/icons.typ"')
 (out / "test.typ").write_text(source)
 command = [args.typst, "compile"]
 if args.package_cache_path:
@@ -31,20 +30,9 @@ result = subprocess.run(command + [str(out / "test.typ"), str(out / "icons.pdf")
 if result.returncode:
     raise SystemExit(result.stderr)
 
-# scienceicons 0.1.0 contains 29 legacy raw SVG literals on Typst 0.15.1.
-# Classify every warning separately; never exempt repository or other diagnostics.
-known_warnings = 0
-for warning in re.findall(r"(?m)^warning:.*?(?=^warning:|\Z)", result.stderr, re.S):
-    lines = warning.splitlines()
-    source_line = next((line for line in lines[1:] if "┌─" in line), "")
-    if (lines[0] == "warning: no whitespace before raw text"
-            and re.search(r"┌─ @preview/scienceicons:0\.1\.0/index\.typ:\d+:\d+$", source_line.strip())):
-        known_warnings += 1
-    else:
-        raise SystemExit("Unexpected compiler warning:\n" + warning)
-if known_warnings not in (0, 29):
-    raise SystemExit(f"External warning count changed: {known_warnings}; expected 0 or 29")
-print(f"Known external scienceicons:0.1.0 warnings: {known_warnings}; repository warnings: 0")
+if "warning:" in result.stderr:
+    raise SystemExit("Unexpected compiler warning:\n" + result.stderr)
+print("Compiler warnings: 0")
 
 with fitz.open(out / "icons.pdf") as doc:
     if len(doc) != 1:

@@ -1,5 +1,5 @@
 // SVG icon registry and helpers for contact links.
-#import "@preview/scienceicons:0.1.0" as scienceicons
+#import "vendor/scienceicons/index.typ" as scienceicons
 
 #let google-scholar-svg = ``` <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 2 1 8l11 6 9-4.91V17h2V8L12 2z"/><path d="M6 12.91V17c0 2.21 2.69 4 6 4s6-1.79 6-4v-4.09l-6 3.27-6-3.27z"/></svg>```.text
 #let google-scholar-icon(color: luma(40%), height: 0.95em, baseline: 20%) = {

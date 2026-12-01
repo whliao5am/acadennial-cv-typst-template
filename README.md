@@ -488,5 +488,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 - The layout and tone are inspired by [Shinan Liu – A Researcher in Networking, Security, and ML Systems](https://www.shinan.info/)
 
-- This template depends on the following Typst packages:
-  - [scienceicons](https://github.com/continuous-foundation/scienceicons) (MIT License)
+- This template includes code from the following project:
+  - [scienceicons](https://github.com/continuous-foundation/scienceicons) (MIT License; [local compatibility copy](src/vendor/scienceicons/README.md))
