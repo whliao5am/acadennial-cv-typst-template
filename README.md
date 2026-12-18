@@ -405,6 +405,7 @@ The template provides six pre-configured icons for academic and professional lin
 #show: resume.with(
   author-info: (
     name: "Your Name",
+    primary-info: [Your Institution],
     secondary-info: [
       #link("mailto:email@university.edu")[email\@university.edu] \
       #link("https://yourwebsite.com")[https://yourwebsite.com] \
