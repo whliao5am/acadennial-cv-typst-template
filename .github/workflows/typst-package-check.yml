@@ -18,13 +18,13 @@ jobs:
           toolchain: stable
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@v2.9.2
+        uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install typst-package-check
         run: cargo install --git https://github.com/typst/package-check.git typst-package-check
 
       - name: Install Typst
-        uses: typst-community/setup-typst@v4
+        uses: typst-community/setup-typst@v5
 
       # The package checker reads the local cache but never downloads dependencies.
       - name: Cache template dependencies
