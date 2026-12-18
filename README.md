@@ -98,6 +98,8 @@ The typical workflow for creating your CV:
 You can override default configurations for individual sections:
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": meta-entry-item-list
+
 // Override text weight for a specific section
 == Academic Service
 #meta-entry-item-list(
@@ -115,6 +117,8 @@ For detailed function parameters and advanced customization, see the **API Refer
 Initialize the CV document with global settings and author information.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": resume
+
 #show: resume.with(
   // Paper and layout
   paper: "a4", // or "us-letter"
@@ -192,6 +196,8 @@ Initialize the CV document with global settings and author information.
 Institution header without body content.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": employment-head
+
 #employment-head("Stanford University", "Stanford, CA")
 ```
 
@@ -208,6 +214,8 @@ Institution header without body content.
 Institution header with indented body content.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": employment-head-item
+
 #employment-head-item(
   "Stanford University",
   "Stanford, CA",
@@ -227,6 +235,8 @@ Institution header with indented body content.
 Batch render multiple institution items.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": employment-head-item-list
+
 #employment-head-item-list(
   (c2: "Stanford", c3: "CA", body: [Ph.D. in CS, 2025]),
   (c2: "MIT", c3: "MA", body: [B.S. in CS, 2020]),
@@ -245,6 +255,8 @@ Batch render multiple institution items.
 Three-column entry without body content.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": meta-entry
+
 #meta-entry("2024", "Best Paper Award", "Conference Name")
 ```
 
@@ -263,6 +275,8 @@ Three-column entry without body content.
 Three-column entry with body content.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": meta-entry-item
+
 #meta-entry-item(
   "2023–2024",
   "Research Scientist",
@@ -278,6 +292,8 @@ Three-column entry with body content.
 Batch render multiple entries.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": meta-entry-item-list
+
 #meta-entry-item-list(
   (
     c1: "2024",
@@ -297,6 +313,8 @@ Batch render multiple entries.
 **Configuration Override Example:**
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": meta-entry-item-list
+
 // Override default bold text for a specific section
 #meta-entry-item-list(
   c2-text-args: (weight: "regular"),  // Non-bold titles
@@ -315,6 +333,8 @@ Batch render multiple entries.
 Reset the publication counter to 1. Call this once before your first publication section.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": pubs-reset
+
 == Publications
 #pubs-reset()
 ```
@@ -324,6 +344,8 @@ Reset the publication counter to 1. Call this once before your first publication
 Single numbered publication item.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": pub-item
+
 #pub-item[
   *Your Name*, Co-author 1, Co-author 2. Paper Title.
   In _Proceedings of ICML_, pages 1–14, 2024.
@@ -337,6 +359,8 @@ Publications are automatically numbered `[1]`, `[2]`, etc., in order of appearan
 Batch render multiple publications.
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": pub-item-list
+
 === Conference
 #pub-item-list(
   [*Your Name*, Authors. Paper 1. _ICML_, 2024.],
@@ -363,6 +387,8 @@ The template provides six pre-configured icons for academic and professional lin
 #### Available Icons
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": google-scholar-icon, linkedin-icon, github-icon, orcid-icon, x-icon, link-icon
+
 #google-scholar-icon()  // Google Scholar
 #linkedin-icon()        // LinkedIn
 #github-icon()          // GitHub
@@ -374,6 +400,8 @@ The template provides six pre-configured icons for academic and professional lin
 #### Usage Example
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": resume, google-scholar-icon, linkedin-icon, github-icon, orcid-icon
+
 #show: resume.with(
   author-info: (
     name: "Your Name",
@@ -394,6 +422,8 @@ The template provides six pre-configured icons for academic and professional lin
 Icons are pre-configured in `lib.typ` with these default settings:
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": configure-icon-registry
+
 #let configured-icons = configure-icon-registry(
   color: luma(20%),   // Dark gray color
   height: 0.95em,     // Icon height relative to text
@@ -431,6 +461,8 @@ To customize icon appearance globally, reconfigure the icon registry at the top 
 You can also customize individual icons inline:
 
 ```typst
+#import "@preview/acadennial-cv:0.1.1": google-scholar-icon
+
 #link("https://scholar.google.com")[
   #google-scholar-icon(color: rgb("#4285f4"), height: 1.1em)
 ]
