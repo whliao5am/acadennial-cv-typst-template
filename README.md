@@ -489,12 +489,16 @@ The template uses a **hierarchical configuration system** with three levels:
 
 2. **Document-level defaults** (top of your CV)
    ```typst
+   #import "@preview/acadennial-cv:0.1.1": meta-entry-item-list
+
    #let col-cfg = (c1-len: 15%, c2-len: 1fr, col-gutter: 1em)
    #let meta-entry-item-list = meta-entry-item-list.with(..col-cfg)
    ```
 
 3. **Section-level overrides** (per function call)
    ```typst
+   #import "@preview/acadennial-cv:0.1.1": meta-entry-item-list
+
    #meta-entry-item-list(
      c2-text-args: (weight: "regular"),  // Override for this section only
      (c1: "2024", c2: "Content"),
